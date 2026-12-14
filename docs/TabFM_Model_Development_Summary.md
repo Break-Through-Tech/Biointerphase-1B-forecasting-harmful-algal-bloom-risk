@@ -12,7 +12,7 @@ The model predicts next week's *Karenia brevis* severity for the region from Ann
 | 1 | Elevated | 5,000–99,999 cells/L |
 | 2 | Severe | At least 100,000 cells/L |
 
-The regional model table has 595 weeks, of which 486 have a next-week label. An unsampled target week has an unknown label and stays out of fitting and evaluation. Notebook 08 uses the same 12 core features as the team's boosting comparison. [Regional modeling table](data/final/README.md) · [Boosting model summary](Regional_HAB_Boosting_Model_Development_Summary.md)
+The regional model table has 595 weeks, of which 486 have a next-week label. An unsampled target week has an unknown label and stays out of fitting and evaluation. Notebook 08 uses the same 12 core features as the team's boosting comparison. [Regional modeling table](../data/final/README.md) · [Boosting model summary](Regional_HAB_Boosting_Model_Development_Summary.md)
 
 | Dataset split by target year | Labeled weeks | Low | Elevated | Severe |
 |---|---:|---:|---:|---:|
@@ -107,7 +107,7 @@ git lfs pull --include="data/final/feature_sets.json"
 python -m pip install -r requirements-tabfm.txt
 ```
 
-Open notebook 08 in Jupyter or VS Code with that Python environment and run all cells. TabFM uses CUDA when available and CPU otherwise. The first run needs access to fetch the public checkpoint. Subsequent runs can use the cached weights. [Notebook 08](notebooks/08_TabFM_Regional_HAB.ipynb)
+Open notebook 08 in Jupyter or VS Code with that Python environment and run all cells. TabFM uses CUDA when available and CPU otherwise. The first run needs access to fetch the public checkpoint. Subsequent runs can use the cached weights. [Notebook 08](../notebooks/08_TabFM_Regional_HAB.ipynb)
 
 The notebook writes the following files to `models/tabfm/`. Git ignores the directory.
 

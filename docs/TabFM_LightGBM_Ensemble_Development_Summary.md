@@ -16,7 +16,7 @@ Notebook 09 checks that both models cover the same target weeks and orders the p
 
 ## 2. Evaluation and decisions
 
-Notebook 09 reads TabFM's forecasts from notebook 08 and fits LightGBM on the same training folds. The historical comparison covers 156 labeled weeks from 2020 to 2024, including 13 onsets. The extended 2017–2024 backtest covers 313 weeks and 25 onsets. Each historical fold applies a four-week gap before its first labeled target week. The final 2025 test uses models fitted through 2024. [Ensemble notebook](notebooks/09_TabFM_LightGBM_Ensemble.ipynb)
+Notebook 09 reads TabFM's forecasts from notebook 08 and fits LightGBM on the same training folds. The historical comparison covers 156 labeled weeks from 2020 to 2024, including 13 onsets. The extended 2017–2024 backtest covers 313 weeks and 25 onsets. Each historical fold applies a four-week gap before its first labeled target week. The final 2025 test uses models fitted through 2024. [Ensemble notebook](../notebooks/09_TabFM_LightGBM_Ensemble.ipynb)
 
 The severity forecast chooses the class with the highest averaged probability. The alert policy adds the blended class 1 and 2 probabilities and selects the more probable of those classes if that sum reaches the cutoff. Below the cutoff it reports class 0. For each evaluation year from 2020 onward, the cutoff targets CatBoost's false-alarm count on earlier class-0 weeks. For 2025, that procedure produced a cutoff of 0.2868 using forecasts from 2017–2024. [TabFM evaluation and thresholds](TabFM_Model_Development_Summary.md#3-evaluation-design)
 
@@ -70,7 +70,7 @@ The blend remains experimental. Its alert policy added one historical onset catc
 
 ## 4. Reproduce and verify the saved forecast
 
-Install the model dependencies and run notebook 08. Then run notebook 09 in the same checkout. It checks the input hashes and confirms the TabFM probabilities cover every evaluation week. [TabFM setup](TabFM_Model_Development_Summary.md#5-reproduce-and-verify-the-saved-forecast) · [Notebook 09](notebooks/09_TabFM_LightGBM_Ensemble.ipynb)
+Install the model dependencies and run notebook 08. Then run notebook 09 in the same checkout. It checks the input hashes and confirms the TabFM probabilities cover every evaluation week. [TabFM setup](TabFM_Model_Development_Summary.md#5-reproduce-and-verify-the-saved-forecast) · [Notebook 09](../notebooks/09_TabFM_LightGBM_Ensemble.ipynb)
 
 Notebook 09 writes the following files to `models/tabfm_lightgbm/`. Git ignores the directory.
 

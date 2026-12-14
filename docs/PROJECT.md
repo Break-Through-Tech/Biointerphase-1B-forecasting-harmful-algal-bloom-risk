@@ -50,10 +50,10 @@ Success is measured by classification performance (especially recall on the at-r
 
 | Notebook | What it does |
 |---|---|
-| [01_data_understanding](notebooks/01_data_understanding.ipynb) | Audits all eight sources: coverage, units, outliers, duplicates, and the decision for each. Compares three satellite chlorophyll products. |
-| [02_data_processing](notebooks/02_data_processing.ipynb) | Cleans each source with the decisions from 01 and saves it as Parquet. |
-| [03_model_table](notebooks/03_model_table.ipynb) | Joins every source by week into the modeling table and creates the next-week label. |
-| [04_exploratory_data_analysis](notebooks/04_exploratory_data_analysis.ipynb) | EDA on the final weekly table. |
+| [01_data_understanding](../notebooks/01_data_understanding.ipynb) | Audits all eight sources: coverage, units, outliers, duplicates, and the decision for each. Compares three satellite chlorophyll products. |
+| [02_data_processing](../notebooks/02_data_processing.ipynb) | Cleans each source with the decisions from 01 and saves it as Parquet. |
+| [03_model_table](../notebooks/03_model_table.ipynb) | Joins every source by week into the modeling table and creates the next-week label. |
+| [04_exploratory_data_analysis](../notebooks/04_exploratory_data_analysis.ipynb) | EDA on the final weekly table. |
 
 **Output:** a weekly modeling table with **366 rows × 47 columns** (late 2018–2025).
 
@@ -161,7 +161,7 @@ Candidate models: logistic regression, random forest, gradient boosting (HistGra
 
 Everyone uses the same:
 
-- **Data:** the weekly model table from [03_model_table](notebooks/03_model_table.ipynb)
+- **Data:** the weekly model table from [03_model_table](../notebooks/03_model_table.ipynb)
 - **Split:** train 2019–2021, validate 2024, test 2025. Do not touch the test set until the final comparison
 - **Starting features:** the feature plan in Section 5. Any additions or removals should be noted
 - **Baselines to beat:** majority class and persistence ("same as this week": 88.2% validation accuracy)
